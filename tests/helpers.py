@@ -66,6 +66,8 @@ def weeks(count=3, start="2026-01-01", per_week=7, last_week_days=3):
 def contributions_payload(calendar_weeks=None):
     return {
         "data": {
+            "pullRequests": {"issueCount": 155},
+            "issues": {"issueCount": 9},
             "user": {
                 "login": "LeanEmanuel",
                 "contributionsCollection": {

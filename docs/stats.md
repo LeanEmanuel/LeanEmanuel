@@ -126,11 +126,16 @@ tokens → Fine-grained tokens* with exactly these permissions:
 | --- | --- | --- | --- |
 | Repository access | All repositories | – | The token must see every repository you own. |
 | Repository permissions | **Contents** | **Read-only** | Reads the language breakdown of each repository. |
+| Repository permissions | **Pull requests** | **Read-only** | Counts the pull requests of private repositories. |
+| Repository permissions | **Issues** | **Read-only** | Counts the issues of private repositories. |
 | Repository permissions | **Metadata** | **Read-only** | Required by GitHub for every repository (granted implicitly). |
 | Account permissions | **Profile** | **Read-only** | Reads the profile and its contribution collection. |
 
-Nothing else is needed: no write permissions, no `workflow` scope, no
-organization access.
+No write permissions or `workflow` scope are needed. Pull requests and issues
+are counted with the GitHub search, which only counts what the token can read:
+a fine-grained token covers a single owner, so work in organization
+repositories is missing without a classic token. The search does not report
+what it left out.
 
 ### Alternative: classic personal access token (`ghp_…`)
 
@@ -329,6 +334,7 @@ Store the token as the repository secret `STATS_TOKEN`
   filter is applied.
 * The language breakdown of every repository is **fully paginated** and the
   sizes are summed per language.
+* **HTML is left out** of the languages card and of the percentages.
 * Percentages are shares of the total number of bytes reported by GitHub
   Linguist; the languages that do not fit in the first eight rows are grouped
   under *Other*.

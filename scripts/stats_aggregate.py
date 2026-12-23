@@ -12,6 +12,8 @@ from __future__ import annotations
 import datetime
 
 SNAPSHOT_SCHEMA = "profile-stats-snapshot/1"
+# Markup is left out so the card shows programming languages.
+EXCLUDED_LANGUAGES = {"HTML"}
 
 
 def _graphql_weekday(iso_date):
@@ -75,7 +77,7 @@ def aggregate_languages(repositories):
         for edge in repository.get("language_edges") or []:
             node = edge.get("node") or {}
             name = node.get("name")
-            if not name:
+            if not name or name in EXCLUDED_LANGUAGES:
                 continue
             size = int(edge.get("size") or 0)
             sizes[name] = sizes.get(name, 0) + size

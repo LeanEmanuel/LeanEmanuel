@@ -507,6 +507,33 @@ class FailureTests(unittest.TestCase):
             client.query("query { viewer { login } }", {})
         self.assertNotIn(FAKE_TOKEN, str(caught.exception))
 
+    def test_pull_requests_and_issues_are_counted_with_the_search(self):
+        payload = contributions_payload()
+        payload["data"]["pullRequests"] = {"issueCount": 66}
+        payload["data"]["issues"] = {"issueCount": 2}
+        transport = FakeTransport(lambda *args: payload)
+        client = stats_api.GitHubClient(FAKE_TOKEN, transport=transport)
+        collection = client.fetch_contributions(
+            "LeanEmanuel", "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z"
+        )
+        self.assertEqual(collection["totalPullRequestContributions"], 66)
+        self.assertEqual(collection["totalIssueContributions"], 2)
+        variables = transport.calls[0]["variables"]
+        window = "created:2026-01-01T00:00:00Z..2026-12-31T00:00:00Z"
+        self.assertEqual(variables["pullRequests"], "author:LeanEmanuel is:pr " + window)
+        self.assertEqual(variables["issues"], "author:LeanEmanuel is:issue " + window)
+
+    def test_a_missing_search_count_is_rejected(self):
+        payload = contributions_payload()
+        del payload["data"]["pullRequests"]
+        client = stats_api.GitHubClient(
+            FAKE_TOKEN, transport=FakeTransport(lambda *args: payload)
+        )
+        with self.assertRaises(stats_api.ApiError):
+            client.fetch_contributions(
+                "LeanEmanuel", "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z"
+            )
+
     def test_the_token_is_only_sent_as_an_authorization_header(self):
         transport = FakeTransport(default_handler())
         client = stats_api.GitHubClient(FAKE_TOKEN, transport=transport)

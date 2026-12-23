@@ -28,9 +28,17 @@ class LanguageAggregationTests(unittest.TestCase):
         snapshot = build_snapshot()
         sizes = {item["name"]: item["size"] for item in snapshot["languages"]}
         self.assertEqual(sizes["Java"], 1250)
-        self.assertEqual(sizes["HTML"], 400)
         self.assertEqual(sizes["Kotlin"], 700)
         self.assertEqual(sizes["Shell"], 90)
+
+    def test_html_is_left_out_of_the_languages(self):
+        snapshot = build_snapshot()
+        names = [item["name"] for item in snapshot["languages"]]
+        self.assertNotIn("HTML", names)
+        self.assertEqual(
+            snapshot["language_totals"]["bytes"],
+            sum(item["size"] for item in snapshot["languages"]),
+        )
 
     def test_languages_are_sorted_by_size(self):
         snapshot = build_snapshot()

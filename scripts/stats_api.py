@@ -155,7 +155,12 @@ def default_transport(url, payload, headers):
 
 
 CONTRIBUTIONS_QUERY = """
-query($login: String!, $from: DateTime!, $to: DateTime!) {
+query(
+  $login: String!, $from: DateTime!, $to: DateTime!,
+  $pullRequests: String!, $issues: String!
+) {
+  pullRequests: search(query: $pullRequests, type: ISSUE, first: 0) { issueCount }
+  issues: search(query: $issues, type: ISSUE, first: 0) { issueCount }
   user(login: $login) {
     login
     contributionsCollection(from: $from, to: $to) {
@@ -316,7 +321,13 @@ class GitHubClient:
         """Return the contributions collection of ``login`` for the window."""
         data = self.query(
             CONTRIBUTIONS_QUERY,
-            {"login": login, "from": date_from, "to": date_to},
+            {
+                "login": login,
+                "from": date_from,
+                "to": date_to,
+                "pullRequests": "author:%s is:pr created:%s..%s" % (login, date_from, date_to),
+                "issues": "author:%s is:issue created:%s..%s" % (login, date_from, date_to),
+            },
         )
         user = data.get("user")
         if user is None:
@@ -335,6 +346,16 @@ class GitHubClient:
             )
         if not calendar.get("weeks"):
             raise ApiError("the contribution calendar came back empty")
+        # The collection leaves restricted (private) work out of its pull
+        # request and issue totals, so both are counted with the search.
+        for alias, key in (
+            ("pullRequests", "totalPullRequestContributions"),
+            ("issues", "totalIssueContributions"),
+        ):
+            count = (data.get(alias) or {}).get("issueCount")
+            if not isinstance(count, int):
+                raise ApiError("the %s count is missing" % alias)
+            collection[key] = count
         return collection
 
     def fetch_owned_repositories(self, login):
