@@ -12,24 +12,21 @@ Multiplatform developer with a background in aeronautics.<br/>
 Passionate about building software, aviation, and AI.
 </p>
 
-```java
-import java.time.LocalTime;
+<p align="center">
+  <a href="https://www.linkedin.com/in/leandro-struni/">LinkedIn</a> · <a href="mailto:leanemanueldev@gmail.com">leanemanueldev@gmail.com</a>
+</p>
 
+```java
 public class LeanEmanuel {
     private final String name = "Leandro Emanuel";
     private final String city = "Barcelona";
     private final String[] stack = {"Java", "Kotlin", "React Native", "Angular", "Python", "Laravel"};
 
     public String getStatus() {
-        int hour = LocalTime.now().getHour();
+        int hour = java.time.LocalTime.now().getHour();
         if (hour >= 7 && hour < 15) return "☕ Working!";
         if (hour >= 15 && hour < 22) return "🚀 Improving my skills!";
         return "🌙 Resting...";
-    }
-
-    public static void main(String[] args) {
-        LeanEmanuel profile = new LeanEmanuel();
-        System.out.println(profile.getStatus());
     }
 }
 ```
@@ -39,18 +36,40 @@ public class LeanEmanuel {
 <h2 align="center">🧰 Tech Stack</h2>
 
 <p align="center">
-  <b>Languages</b><br/>
-  <img src="https://skillicons.dev/icons?i=java,kotlin,ts,dart,python,php&perline=6" alt="Java, Kotlin, TypeScript, Dart, Python, PHP"/>
+  <b>Web</b><br/>
+  <img src="https://skillicons.dev/icons?i=angular" width="48" height="48" alt="Angular" title="Angular"/>
+  <img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" title="React"/>
+  <img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" title="TypeScript"/>
+  <img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="Tailwind CSS" title="Tailwind CSS"/>
 </p>
 
 <p align="center">
-  <b>Mobile &amp; Web</b><br/>
-  <img src="https://skillicons.dev/icons?i=androidstudio,flutter,react,angular,laravel,tailwind&perline=6" alt="Android, Flutter, React / React Native, Angular, Laravel, Tailwind CSS"/>
+  <b>Mobile</b><br/>
+  <img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React Native" title="React Native"/>
+  <img src="assets/icons/expo.svg" width="48" height="48" alt="Expo" title="Expo"/>
+  <img src="https://skillicons.dev/icons?i=kotlin" width="48" height="48" alt="Kotlin" title="Kotlin"/>
+  <img src="assets/icons/jetpackcompose.svg" width="48" height="48" alt="Jetpack Compose" title="Jetpack Compose"/>
+  <img src="https://skillicons.dev/icons?i=flutter" width="48" height="48" alt="Flutter" title="Flutter"/>
 </p>
 
 <p align="center">
-  <b>Data &amp; Tools</b><br/>
-  <img src="https://skillicons.dev/icons?i=mysql,sqlite,postgres,git,github,docker&perline=6" alt="MySQL, SQLite, PostgreSQL, Git, GitHub, Docker"/>
+  <b>Backend &amp; Data</b><br/>
+  <img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python" title="Python"/>
+  <img src="https://skillicons.dev/icons?i=fastapi" width="48" height="48" alt="FastAPI" title="FastAPI"/>
+  <img src="https://skillicons.dev/icons?i=php" width="48" height="48" alt="PHP" title="PHP"/>
+  <img src="https://skillicons.dev/icons?i=laravel" width="48" height="48" alt="Laravel" title="Laravel"/>
+  <img src="https://skillicons.dev/icons?i=java" width="48" height="48" alt="Java" title="Java"/>
+  <img src="https://skillicons.dev/icons?i=firebase" width="48" height="48" alt="Firebase" title="Firebase"/>
+  <img src="https://skillicons.dev/icons?i=postgres" width="48" height="48" alt="PostgreSQL" title="PostgreSQL"/>
+  <img src="https://skillicons.dev/icons?i=mysql" width="48" height="48" alt="MySQL" title="MySQL"/>
+</p>
+
+<p align="center">
+  <b>AI &amp; Workflow</b><br/>
+  <img src="assets/icons/ollama.svg" width="48" height="48" alt="Ollama" title="Ollama"/>
+  <img src="assets/icons/gentle-shell.svg" width="48" height="48" alt="Gentle Shell" title="Gentle Shell"/>
+  <img src="https://skillicons.dev/icons?i=git" width="48" height="48" alt="Git" title="Git"/>
+  <img src="https://skillicons.dev/icons?i=docker" width="48" height="48" alt="Docker" title="Docker"/>
 </p>
 
 ***
