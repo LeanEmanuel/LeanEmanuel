@@ -13,6 +13,7 @@ Passionate about building software, aviation, and AI.
 </p>
 
 <p align="center">
+  <a href="https://www.leanemanuel.dev/"><img src="https://img.shields.io/static/v1?label=Portfolio&amp;message=leanemanuel.dev&amp;labelColor=black&amp;color=50e520&amp;style=flat" alt="Portfolio: leanemanuel.dev"/></a>
   <a href="https://www.linkedin.com/in/leandro-struni/"><img src="https://img.shields.io/static/v1?label=LinkedIn&amp;message=leandro-struni&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMC40NDcgMjAuNDUyaC0zLjU1NHYtNS41NjljMC0xLjMyOC0uMDI3LTMuMDM3LTEuODUyLTMuMDM3LTEuODUzIDAtMi4xMzYgMS40NDUtMi4xMzYgMi45Mzl2NS42NjdIOS4zNTFWOWgzLjQxNHYxLjU2MWguMDQ2Yy40NzctLjkgMS42MzctMS44NSAzLjM3LTEuODUgMy42MDEgMCA0LjI2NyAyLjM3IDQuMjY3IDUuNDU1djYuMjg2ek01LjMzNyA3LjQzM2EyLjA2MiAyLjA2MiAwIDAgMS0yLjA2My0yLjA2NSAyLjA2NCAyLjA2NCAwIDEgMSAyLjA2MyAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B&amp;logoColor=white&amp;labelColor=black&amp;color=50e520&amp;style=flat" alt="LinkedIn: leandro-struni"/></a>
   <a href="mailto:leanemanueldev@gmail.com"><img src="https://img.shields.io/static/v1?label=Email&amp;message=leanemanueldev%40gmail.com&amp;logo=gmail&amp;logoColor=white&amp;labelColor=black&amp;color=50e520&amp;style=flat" alt="Email: leanemanueldev@gmail.com"/></a>
 </p>
@@ -21,7 +22,7 @@ Passionate about building software, aviation, and AI.
 public class LeanEmanuel {
     private final String name = "Leandro Emanuel";
     private final String city = "Barcelona";
-    private final String[] stack = {"Java", "Kotlin", "React Native", "Angular", "Python", "Laravel"};
+    private final String[] stack = {"Laravel", "React", "TypeScript", "Python", "React Native", "PostgreSQL"};
 
     public String getStatus() {
         int hour = java.time.LocalTime.now().getHour();
@@ -31,6 +32,16 @@ public class LeanEmanuel {
     }
 }
 ```
+
+***
+
+<h2 align="center">🚀 Projects</h2>
+
+<p align="center">
+  <a href="https://www.leanemanuel.dev/#/projects/wingman-ai"><b>Wingman AI</b></a>: Local AI assistant for flight simulators, with real-time telemetry. Python, FastAPI, WebSockets, Ollama.<br/>
+  <a href="https://www.leanemanuel.dev/#/projects/placa-del-nord"><b>Plaça del Nord</b></a> (<a href="https://plnord-demo.web.app/">demo</a>): Team web app for a Barcelona street festival. I built the authentication, Firestore database, admin panel and minigolf logic. Angular, Firebase.<br/>
+  <a href="https://www.leanemanuel.dev/#/projects/noodle-erp"><b>Noodle ERP</b></a>: Team final project. I built the mobile and tablet app; my teammates built the API and the web app. React Native, Expo.
+</p>
 
 ***
 
